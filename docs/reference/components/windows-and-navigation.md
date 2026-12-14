@@ -1,33 +1,10 @@
-# Ventanas y navegacion (`tessera.components`)
+# Ventanas (`tessera.components`)
 
-Barra de navegacion con etiquetas y mover ventanas sin decoracion.
+Mover ventanas sin decoracion.
 
 [← Componentes sueltos](README.md)
 
-## `InteractiveNavbar`
-
-Barra de navegacion hecha con **etiquetas** (o cualquier componente): cursor de mano, color al pasar el mouse y color para el elemento seleccionado. Se
-arma con un `Builder`.
-
-```java
-final InteractiveNavbar nav = new InteractiveNavbar.Builder()
-    .foreground(Theme.palette().muted)
-    .selectedForeground(Theme.accent())
-    .items(lblHome, lblSettings, lblAbout)
-    .build();
-nav.setSelectedItem(lblHome);                                // aplica los colores iniciales
-```
-
-| Metodo del `Builder` | Que hace |
-|---|---|
-| `foreground(Color)` | color normal (negro por defecto) |
-| `selectedForeground(Color)` | color del seleccionado (azul por defecto) |
-| `hoverForeground(Color)` / `hoverSelectedForeground(Color)` | color al pasar el mouse (por defecto, el normal / el del seleccionado, 1.5 veces mas claro) |
-| `items(Component...)` | los elementos |
-| `build()` | crea la barra |
-
-Instancia: `setSelectedItem(Component)` y `updateComponents()`. La barra **solo cambia colores**: la accion de cada elemento se la das tu
-(`Label.onClick(...)`). Llama a `setSelectedItem` despues de `build()` para que los colores iniciales se apliquen.
+> El menu de navegacion (lo que antes era `InteractiveNavbar`) ahora es [`Nav`](../kit/containers/nav.md), un contenedor del kit.
 
 ## `WindowDragListener`
 

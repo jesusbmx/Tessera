@@ -26,6 +26,7 @@ public final class SmokeTests {
     run(check, "RoundedBorder, Card y Scroll", () -> BorderAndCardTests.run(check));
     run(check, "Temas", () -> ThemeTests.run(check));
     run(check, "Kit", () -> KitTests.run(check));
+    run(check, "Nav", () -> NavTests.run(check));
 
     System.out.println();
     System.out.println(check.passed() + " bien, " + check.failed() + " con falla");

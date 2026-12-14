@@ -24,7 +24,8 @@ contenedor, con el codigo que la produce.
 | una **cabecera** oscura con titulo | `Header.create("Titulo", "descripcion")` | [`Header`](header.md) |
 | botones **abajo a la derecha** | `Footer.of(botones...)` | [`Footer`](footer.md) |
 | **cabecera + centro + pie** en una ventana | `Page.create().top(..).center(..).bottom(..)` | [`Page`](page.md) |
-| un **menu lateral** | `Page.create().left(menu).center(contenido)` | [`Page`](page.md) |
+| un **menu lateral** con una vista elegida | `Nav.<Pantalla>vertical().item(P.A, "A").onChange(..)` | [`Nav`](nav.md) |
+| ese menu junto al **contenido** de la ventana | `Page.create().left(nav).center(contenido)` | [`Page`](page.md) |
 | un bloque **centrado** en la ventana | `Col.gap(0).glue().children(Row.gap(0).glue().children(bloque.width(320)).glue()).glue()` | [centrar](page.md#centrar-un-bloque-en-la-ventana) |
 | **dos zonas** que el usuario redimensiona | `Split.horizontal(a, b)` / `Split.vertical(a, b)` | [`Split`](split.md) |
 | **pestanas** | `Tabs.create().tab("A", a).tab("B", b)` | [`Tabs`](tabs.md) |
@@ -62,6 +63,7 @@ contenedor, con el codigo que la produce.
 | Contenedor | Quien decide cual se ve |
 |---|---|
 | [`Tabs`](tabs.md) | el **usuario**, con pestanas |
+| [`Nav`](nav.md) | el **usuario**, con un menu lateral (o una barra de arriba); `Nav` avisa cual eligio y otro componente muestra la vista |
 | [`Pages`](pages.md) | el **programa**, para pasos de un asistente o vistas de la ventana principal |
 | [`Stack`](stack.md) | el **programa**, para piezas pequenas dentro de una fila o un bloque |
 | [`Split`](split.md) | las dos se ven; el usuario reparte el espacio con una barra |

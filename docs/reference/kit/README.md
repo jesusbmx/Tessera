@@ -24,6 +24,7 @@ elegir uno, la tabla [Contenedores: que uso para cada cosa](containers/README.md
 | [`Pages`](containers/pages.md) | Varias paginas **en el mismo lugar**, de las que se ve una a la vez: los pasos de un asistente, las vistas de la ventana principal. |
 | [`Scroll`](containers/scroll.md) | Contenedor con **barras de desplazamiento**. |
 | [`Tabs`](containers/tabs.md) | **Pestanas**: el usuario elige cual contenido ver. |
+| [`Nav`](containers/nav.md) | **Menu de navegacion** (lateral o de arriba): un elemento elegido y enlaces que solo hacen algo; avisa con `onChange`. |
 | [`Split`](containers/split.md) | Dos zonas separadas por una **barra que se arrastra**. |
 | [`Separator`](containers/separator.md) | **Linea fina** que separa secciones. |
 

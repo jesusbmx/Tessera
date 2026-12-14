@@ -14,7 +14,7 @@ deshacer/rehacer y otras utilidades. Ninguna depende de otra: se toma la que hag
 | [Listas y combos](lists-and-combos.md) | Listas con casillas, elementos de combo con etiqueta y valor, grupos de opciones y filas alternas. |
 | [Validacion de formularios](forms.md) | Marcar con borde rojo o con un globo los campos con error. |
 | [Texto](text.md) | Placeholder para areas de texto, deshacer/rehacer y campos con opciones marcables. |
-| [Ventanas y navegacion](windows-and-navigation.md) | Barra de navegacion con etiquetas y mover ventanas sin decoracion. |
+| [Ventanas](windows-and-navigation.md) | Mover ventanas sin decoracion. |
 | [Bordes](borders.md) | Bordes redondeados y punteados. |
 | [Arrastrar y soltar](drag-and-drop.md) | Recibir archivos o texto soltados sobre un componente. |
 
@@ -33,7 +33,6 @@ deshacer/rehacer y otras utilidades. Ninguna depende de otra: se toma la que hag
 | Ctrl+Z / Ctrl+Y en un campo de texto | [`TextUndoRedoManager`](text.md#textundoredomanager) |
 | texto de ayuda dentro de un `JTextArea` | [`TextPlaceholder`](text.md#textplaceholder) |
 | un campo de texto con opciones marcables (extensiones, etiquetas) | [`PopupMenuExtension`](text.md#popupmenuextension) |
-| barra de navegacion hecha con etiquetas | [`InteractiveNavbar`](windows-and-navigation.md#interactivenavbar) |
 | mover una ventana sin decoracion | [`WindowDragListener`](windows-and-navigation.md#windowdraglistener) |
 | bordes redondeados o punteados | [`RoundedBorder`](borders.md#roundedborder), [`DashedBorder`](borders.md#dashedborder) |
 | elementos especiales en un combo (separador, "boton") | [`ComboBoxRenderer`](lists-and-combos.md#comboboxrenderer) |

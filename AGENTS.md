@@ -50,6 +50,7 @@ Todo lo que hace cada contenedor, **con una imagen por cosa**, esta en [docs/ref
 | `Pages.create()` | `.page(nombre, c)`, `.show(nombre)` (CardLayout) |
 | `Scroll.of(c)` | `.noBorder()`, `.rounded()` / `.rounded(radio)` (esquinas redondeadas, margen del fondo del contenedor), `.vertical()`, `.step(px)` |
 | `Tabs.create()` | `.tab(titulo, c)`, `.tab(titulo, icono, c)` |
+| `Nav.<T>vertical()` / `.horizontal()` | menu de navegacion (lateral o de arriba): `.item(valor, texto[, ayuda])` se elige, `.link(texto[, ayuda], accion)` solo corre la accion, `.icon(res, tam)` (del ultimo), `.glue()`, `.onChange(Consumer<T>\|Runnable)` (tambien al elegir por codigo), `getValue() setValue(v) is(v) hasValue()`; `.foreground .selectedForeground .hoverForeground .fontSize .itemPadding .gap` |
 | `Split.horizontal(a, b)` / `.vertical` | `.divider(px)`, `.weight(0..1)` |
 | `Separator.horizontal()/vertical()` | linea fina |
 
@@ -125,7 +126,7 @@ WindowPrefs.install(miStore, "com.miapp.");           // con almacen propio (int
 · `CheckGroup<K>` (clave ↔ radios/checks) · `HighlightColumnRenderer`, `FlexibleColumnRenderer` (resaltar columnas) · `LabelListCell` (filas alternas)
 · `ComboBoxRenderer` · `RoundedBorder` (builder: `RoundedBorder.of(14).line(c).margin(6,8,2,8).gutter(c)`; el trazo por omision es el del tema), `DashedBorder` · `ErrorProvider` (borde rojo) / `FloatingErrorProvider` (globo) con `setError(c, msg)`, `clear()`
 (detalle y ejemplos de todos: [Componentes sueltos](docs/reference/components/README.md))
-· `DragAndDrop` (soltar archivos) · `TextUndoRedoManager` · `TextPlaceholder` (placeholder para JTextArea de Swing puro; `Input.area(n).placeholder(..)` ya lo usa) · `PopupMenuExtension` · `WindowDragListener` · `InteractiveNavbar`.
+· `DragAndDrop` (soltar archivos) · `TextUndoRedoManager` · `TextPlaceholder` (placeholder para JTextArea de Swing puro; `Input.area(n).placeholder(..)` ya lo usa) · `PopupMenuExtension` · `WindowDragListener`.
 
 ## Recursos de la libreria
 `tessera/fonts/Inter-*.ttf`, `tessera/img/switch_*.svg`, `info|warning_amber|success_green|error_red|arrow_down.svg`. Los iconos de la app van en los recursos

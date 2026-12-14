@@ -32,9 +32,9 @@ La fuente Inter y los SVG del interruptor ya viajan dentro de la libreria: se bo
 |---|---|
 | `<app>.ui.kit.*` | `tessera.kit.*` (borrar la carpeta `ui/kit`) |
 | `Notification`, `Toast` | `tessera.notify.*` |
-| `BaseTableModel`, `CheckBoxCellRenderer`, `CheckGroup`, `CheckableListModel`, `ComboBoxRenderer`, `ComboItem`, `DashedBorder`, `DragAndDrop`, `ErrorProvider`, `FlexibleColumnRenderer`, `HighlightColumnRenderer`, `InteractiveNavbar`, `LabelListCell`, `PopupMenuExtension`, `RoundedBorder`, `TextPlaceholder`, `TextUndoRedoManager`, `WindowDragListener` | `tessera.components.*` (borrar la copia local) |
+| `BaseTableModel`, `CheckBoxCellRenderer`, `CheckGroup`, `CheckableListModel`, `ComboBoxRenderer`, `ComboItem`, `DashedBorder`, `DragAndDrop`, `ErrorProvider`, `FlexibleColumnRenderer`, `HighlightColumnRenderer`, `LabelListCell`, `PopupMenuExtension`, `RoundedBorder`, `TextPlaceholder`, `TextUndoRedoManager`, `WindowDragListener` | `tessera.components.*` (borrar la copia local) |
 | `ErrorProvider` con globo flotante (variante) | `tessera.components.FloatingErrorProvider` |
-| `NavbarMenu` | `tessera.components.InteractiveNavbar` |
+| `NavbarMenu` o menu lateral con etiquetas a mano (`InteractiveNavbar`, ya no existe) | [`tessera.kit.Nav`](../reference/kit/containers/nav.md): `Nav.<Pantalla>vertical().item(..).link(..).onChange(..)` |
 | `UI.setupSwitch(..)`, `UI.svgIcon(..)` | `Icons.setupSwitch(..)`, `Icons.svg(..)` (la app puede dejar un metodo que delegue) |
 | `WindowPrefs` propio | `tessera.app.WindowPrefs` con un `Store` que lee y escribe donde la app ya guarda sus preferencias |
 | icono de bandeja (`SystemTray`/`TrayIcon` a mano) | `tessera.app.TrayDock` |

@@ -10,6 +10,7 @@ Una pagina por componente: **imagen, cuando usarlo, todos sus metodos y los erro
 | una ventana con cabecera, centro y pie | [`Page`](kit/containers/page.md) · [`Header`](kit/containers/header.md) · [`Footer`](kit/containers/footer.md) |
 | agrupar contenido en un bloque con titulo | [`Card`](kit/containers/card.md) |
 | varias vistas en el mismo lugar | [`Tabs`](kit/containers/tabs.md) · [`Pages`](kit/containers/pages.md) · [`Stack`](kit/containers/stack.md) · [`Split`](kit/containers/split.md) |
+| un menu lateral (o una barra de arriba) para cambiar de vista | [`Nav`](kit/containers/nav.md) |
 | textos, botones y opciones | [`Label`](kit/widgets/label.md) · [`Button`](kit/widgets/button.md) · [`Check`](kit/widgets/check.md) · [`Radio`](kit/widgets/radio.md) · [`Switch`](kit/widgets/switch.md) |
 | campos de entrada | [`Input`](kit/widgets/input.md) · [`Password`](kit/widgets/password.md) · [`TextArea`](kit/widgets/textarea.md) · [`Combo`](kit/widgets/combo.md) · [`Spinner`](kit/widgets/spinner.md) |
 | un boton que abre un menu: elegir una opcion, marcar varias o correr una accion | [`ChoiceButton`](kit/widgets/choicebutton.md) · [`MultiChoiceButton`](kit/widgets/multichoicebutton.md) · [`MenuButton`](kit/widgets/menubutton.md) · [`Menu`](kit/widgets/menu.md) (clic derecho) |
@@ -41,6 +42,7 @@ La tabla de **cual uso para cada cosa** y lo que comparten todos (`gap`, `paddin
 | [`Pages`](kit/containers/pages.md) | Varias paginas **en el mismo lugar**, de las que se ve una a la vez: los pasos de un asistente, las vistas de la ventana principal. |
 | [`Scroll`](kit/containers/scroll.md) | Contenedor con **barras de desplazamiento**. |
 | [`Tabs`](kit/containers/tabs.md) | **Pestanas**: el usuario elige cual contenido ver. |
+| [`Nav`](kit/containers/nav.md) | **Menu de navegacion** (lateral o de arriba): un elemento elegido y enlaces que solo hacen algo; avisa con `onChange`. |
 | [`Split`](kit/containers/split.md) | Dos zonas separadas por una **barra que se arrastra**. |
 | [`Separator`](kit/containers/separator.md) | **Linea fina** que separa secciones. |
 
@@ -101,6 +103,6 @@ Piezas sueltas por categoria: [Componentes sueltos](components/README.md).
 | [Listas y combos](components/lists-and-combos.md) | Listas con casillas, elementos de combo con etiqueta y valor, grupos de opciones y filas alternas. |
 | [Validacion de formularios](components/forms.md) | Marcar con borde rojo o con un globo los campos con error. |
 | [Texto](components/text.md) | Placeholder para areas de texto, deshacer/rehacer y campos con opciones marcables. |
-| [Ventanas y navegacion](components/windows-and-navigation.md) | Barra de navegacion con etiquetas y mover ventanas sin decoracion. |
+| [Ventanas](components/windows-and-navigation.md) | Mover ventanas sin decoracion. |
 | [Bordes](components/borders.md) | Bordes redondeados y punteados. |
 | [Arrastrar y soltar](components/drag-and-drop.md) | Recibir archivos o texto soltados sobre un componente. |
