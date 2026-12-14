@@ -50,7 +50,7 @@ Todo lo que hace cada contenedor, **con una imagen por cosa**, esta en [docs/ref
 | `Pages.create()` | `.page(nombre, c)`, `.show(nombre)` (CardLayout) |
 | `Scroll.of(c)` | `.noBorder()`, `.rounded()` / `.rounded(radio)` (esquinas redondeadas, margen del fondo del contenedor), `.vertical()`, `.step(px)` |
 | `Tabs.create()` | `.tab(titulo, c)`, `.tab(titulo, icono, c)` |
-| `Nav.<T>vertical()` / `.horizontal()` | menu de navegacion (lateral o de arriba): `.item(valor, texto[, ayuda])` se elige, `.link(texto[, ayuda], accion)` solo corre la accion, `.icon(res, tam)` (del ultimo), `.glue()`, `.onChange(Consumer<T>\|Runnable)` (tambien al elegir por codigo), `getValue() setValue(v) is(v) hasValue()`; `.foreground .selectedForeground .hoverForeground .fontSize .itemPadding .gap` |
+| `Nav.<T>vertical()` / `.horizontal()` | menu de navegacion (lateral o de arriba): los elementos son objetos sueltos que se agregan con `.add(..)`: `Nav.page(valor, texto, panel)` se elige y muestra su panel en `content()`, `Nav.item(valor, texto)` se elige sin panel, `Nav.link(texto, accion)` solo corre la accion; cada uno se configura solo: `.tip(..) .icon(res, tam) .iconAfter(res, tam) .foreground(c) .selectedForeground(c) .bold() .fontSize(n)`. El menu: `.glue()`, `.onChange(Consumer<T>\|Runnable)` (tambien al elegir por codigo), `.onShow(entry -> ..entry.page..)` (cada vez que se muestra una pagina), `getValue() setValue(v) is(v) hasValue() contains(v)`; `.foreground .selectedForeground .hoverForeground .fontSize .bold .itemPadding .gap` |
 | `Split.horizontal(a, b)` / `.vertical` | `.divider(px)`, `.weight(0..1)` |
 | `Separator.horizontal()/vertical()` | linea fina |
 

@@ -24,7 +24,7 @@ contenedor, con el codigo que la produce.
 | una **cabecera** oscura con titulo | `Header.create("Titulo", "descripcion")` | [`Header`](header.md) |
 | botones **abajo a la derecha** | `Footer.of(botones...)` | [`Footer`](footer.md) |
 | **cabecera + centro + pie** en una ventana | `Page.create().top(..).center(..).bottom(..)` | [`Page`](page.md) |
-| un **menu lateral** con una vista elegida | `Nav.<Pantalla>vertical().item(P.A, "A").onChange(..)` | [`Nav`](nav.md) |
+| un **menu lateral** con una vista elegida | `Nav.<Pantalla>vertical().add(Nav.item(P.A, "A")).onChange(..)` | [`Nav`](nav.md) |
 | ese menu junto al **contenido** de la ventana | `Page.create().left(nav).center(contenido)` | [`Page`](page.md) |
 | un bloque **centrado** en la ventana | `Col.gap(0).glue().children(Row.gap(0).glue().children(bloque.width(320)).glue()).glue()` | [centrar](page.md#centrar-un-bloque-en-la-ventana) |
 | **dos zonas** que el usuario redimensiona | `Split.horizontal(a, b)` / `Split.vertical(a, b)` | [`Split`](split.md) |
