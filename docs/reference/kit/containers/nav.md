@@ -135,6 +135,30 @@ private static NavLink web(String text, String url) {
 nav.add(web("Nuestros productos", PORTAL_URL)).add(web("Centro de ayuda", HELP_URL));
 ```
 
+### Separar grupos
+
+`Nav.separator()` es una linea fina entre las vistas y los enlaces (u otros grupos); va en la cadena como un elemento mas:
+
+```java
+Nav.<String>vertical()
+    .add(Nav.page("home", "Inicio", new HomePanel()))
+    .add(Nav.page("tools", "Herramientas", new ToolsPanel()))
+    .add(Nav.separator())                                       // una linea entre los dos grupos
+    .add(Nav.link("Ayuda", this::openHelp))
+```
+
+Mide 10 px de alto (contando el aire de arriba y de abajo) y su gris es translucido, asi que se ve bien sobre fondo claro y sobre el banner oscuro. Para otro color o
+altura es un [`Separator`](separator.md) normal: `Nav.separator().color(Color.GRAY).height(16)`.
+
+Mas en general, `add(..)` acepta **cualquier `JComponent`** (un separador, un titulo de seccion, una etiqueta propia): el menu lo acomoda a todo el ancho en una columna
+y no lo elige ni lo conecta al mouse.
+
+```java
+.add(Label.muted("CUENTA").small())                             // un titulo de seccion
+```
+
+En un menu en fila la linea va vertical: `.add(Separator.vertical().height(18))`.
+
 ### Sobre un fondo oscuro
 
 ```java
@@ -161,6 +185,7 @@ Nav.<Screen>horizontal().gap(12)
 |---|---|
 | `Nav.<T>vertical()` / `Nav.<T>horizontal()` | menu en columna / en fila (4 px entre elementos) |
 | `add(NavItem)` · `add(NavLink)` | agrega un elemento (un elemento vive en un solo menu) |
+| `add(JComponent)` · `Nav.separator()` | agrega un componente propio en su lugar de la cadena / una linea que separa grupos |
 | `Nav.page(valor, texto, panel)` · `Nav.item(valor, texto)` · `Nav.link(texto, accion)` | crean los elementos (estaticos, no necesitan un menu) |
 | `content()` | el lugar donde se ve la pagina elegida (se pone en la ventana junto al menu) |
 | `glue()` | hueco elastico: lo que se agregue despues queda al final (abajo o a la derecha) |

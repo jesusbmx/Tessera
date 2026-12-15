@@ -226,6 +226,30 @@ final class NavTests {
           label(nav, "A").getX() < label(nav, "B").getX());
     });
 
+    // add(JComponent): cualquier componente propio entra en su lugar de la cadena; Nav.separator() es una linea.
+    final JLabel title = new JLabel("Titulo");
+    final Nav<String> mixed = Nav.<String>vertical()
+        .add(Nav.item("a", "A")).add(Nav.separator()).add(title).add(Nav.link("Ayuda", () -> { }));
+    mixed.setSize(200, 300);
+    layout(mixed);
+    final Component separator = mixed.getComponent(1);
+    t.ok("add(JComponent) agrega en el orden de la cadena",
+        mixed.getComponent(2) == title && mixed.getComponentCount() == 4);
+    t.ok("Nav.separator() es un Separator", separator instanceof tessera.kit.Separator);
+    t.ok("el separador queda entre los elementos",
+        label(mixed, "A").getY() < separator.getY() && separator.getY() < title.getY());
+    t.ok("el separador ocupa todo el ancho de la columna", separator.getWidth() == mixed.getWidth());
+    t.ok("el separador tiene el alto pedido (10 px escalados)",
+        separator.getHeight() == tessera.theme.Metrics.px(10));
+    t.noThrow("add(JComponent) rechaza null", () -> {
+      try {
+        Nav.<String>vertical().add((javax.swing.JComponent) null);
+        throw new AssertionError("debio fallar");
+      } catch (NullPointerException expected) {
+        // bien
+      }
+    });
+
     final Nav<String> vertical = Nav.<String>vertical().add(Nav.item("a", "A")).add(Nav.item("b", "B"));
     vertical.setSize(200, 100);
     layout(vertical);

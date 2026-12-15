@@ -27,7 +27,9 @@ rm -rf build dist && mkdir -p build/classes dist
 find src/main/java -name '*.java' > build/sources.txt
 javac --release 8 -encoding UTF-8 -Xlint:-options -cp "$CP" -d build/classes @build/sources.txt
 cp -r src/main/resources/. build/classes/
-jar cf "dist/tessera-$VERSION.jar" -C build/classes .
+# Nombre de modulo fijo (JPMS): no depende del nombre del .jar. Mantener igual en pom.xml y build.ps1
+printf 'Automatic-Module-Name: tessera\n' > build/manifest.txt
+jar cfm "dist/tessera-$VERSION.jar" build/manifest.txt -C build/classes .
 echo "dist/tessera-$VERSION.jar"
 
 if [ "${1:-}" = "--demo" ]; then

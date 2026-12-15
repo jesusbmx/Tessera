@@ -18,7 +18,9 @@ Get-ChildItem src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullNa
 & "${bin}javac" --release 8 -encoding UTF-8 -Xlint:-options -cp $cp -d build/classes '@build/sources.txt'
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 Copy-Item src/main/resources/* build/classes -Recurse -Force
-& "${bin}jar" cf "dist/tessera-$version.jar" -C build/classes .
+# Nombre de modulo fijo (JPMS): no depende del nombre del .jar. Mantener igual en pom.xml y build.sh
+Set-Content build/manifest.txt 'Automatic-Module-Name: tessera' -Encoding ASCII
+& "${bin}jar" cfm "dist/tessera-$version.jar" build/manifest.txt -C build/classes .
 "dist/tessera-$version.jar"
 
 if ($Demo) {

@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
+import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -40,6 +41,7 @@ import tessera.theme.Theme;
  * Nav&lt;String&gt; nav = Nav.&lt;String&gt;vertical()
  *     .add(Nav.page("home", "Inicio", new HomePanel()))
  *     .add(Nav.page("clients", "Clientes", new ClientsPanel()))
+ *     .add(Nav.separator())                                                  // una linea entre los grupos
  *     .add(Nav.link("Ayuda", this::openHelp).iconAfter("app/img/link.svg", 18))
  *     .onShow(entry -&gt; ((Refreshable) entry.page).refresh());           // cada vez que se muestra una pagina
  * frame.add(Page.create().left(nav).center(nav.content()));
@@ -54,6 +56,9 @@ import tessera.theme.Theme;
  * @param <T> tipo del valor de cada elemento (un enum con las pantallas, un texto, un entero)
  */
 public class Nav<T> extends Box<Nav<T>> {
+
+  /** Gris con transparencia: aclara un fondo oscuro y oscurece uno claro, sin depender del tema. */
+  private static final Color SEPARATOR = new Color(128, 128, 128, 110);
 
   private final boolean vertical;
   private final List<NavEntry<?>> entries = new ArrayList<>();
@@ -127,6 +132,25 @@ public class Nav<T> extends Box<Nav<T>> {
   public Nav<T> add(NavLink link) {
     Objects.requireNonNull(link, "link");
     return insert(link, link.action);
+  }
+
+  /**
+   * Agrega un componente propio (un separador, un titulo) en su lugar de la cadena, entre los elementos. Es lo mismo
+   * que {@code children(c)}, pero se escribe igual que los demas: {@code .add(Nav.separator())}. No se elige ni
+   * hace nada; el menu solo lo acomoda (a todo el ancho en una columna).
+   */
+  public Nav<T> add(JComponent component) {
+    return children(Objects.requireNonNull(component, "component"));
+  }
+
+  /**
+   * Una linea fina que separa grupos de elementos (las vistas de los enlaces, por ejemplo): {@code .add(Nav.separator())}.
+   * De 10 px de alto contando el aire de arriba y de abajo, en un gris translucido que se ve igual de bien sobre fondo
+   * claro y sobre el banner oscuro. Para otro color o altura, el mismo {@link Separator}: {@code Nav.separator().color(c).height(px)}.
+   * Es una linea horizontal (para una columna); en una fila va un {@code Separator.vertical()}.
+   */
+  public static Separator separator() {
+    return Separator.horizontal().color(SEPARATOR).height(10);
   }
 
   /**

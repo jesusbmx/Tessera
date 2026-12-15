@@ -41,6 +41,21 @@
   </dependencies>
 
   <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <!-- Nombre de modulo fijo (JPMS): no depende del nombre del .jar. Mantener igual en build.sh y build.ps1 -->
+              <Automatic-Module-Name>tessera</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
     <sourceDirectory>src/main/java</sourceDirectory>
     <resources>
       <resource>
